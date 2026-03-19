@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Néocortex — Bio-Computing, Made in France</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+:root{
+  --bg:#f7f8f5;--fg:#0d1f15;--card:#f3f4f0;
+  --primary:#2d6e4e;--plight:#e8f2ec;--pfaint:rgba(45,110,78,.08);
+  --muted:#6b7c72;--border:#dde3dd;--accent:#c08a2a;--white:#fff;
+  --ff:system-ui,-apple-system,sans-serif;--ffd:Georgia,'Times New Roman',serif;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--ff);line-height:1.65;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+button{font-family:var(--ff);cursor:pointer;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1.5rem;}
+section{padding:5.5rem 0;}
+hr.div{border:none;border-top:1px solid var(--border);margin:0;}
+.lbl{display:block;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--primary);margin-bottom:.6rem;}
+h2.ttl{font-family:var(--ffd);font-size:clamp(1.8rem,3.8vw,2.9rem);font-weight:600;line-height:1.15;letter-spacing:-.02em;}
+h2.ttl em{color:var(--primary);font-style:italic;}
+.dsc{margin-top:1rem;font-size:1rem;color:var(--muted);line-height:1.75;max-width:540px;}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.65rem 1.6rem;border-radius:999px;font-size:.9rem;font-weight:500;border:none;cursor:pointer;transition:all .2s;}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;}
+.bg{background:var(--primary);color:#fff;}.bg:hover{background:#225a3e;}
+.bo{background:transparent;border:1.5px solid var(--border);color:var(--fg);}.bo:hover{border-color:var(--primary);color:var(--primary);}
+.blg{padding:.8rem 2rem;font-size:1rem;}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:200;transition:background .3s,box-shadow .3s;}
+#nav.solid{background:rgba(247,248,245,.93);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--border);}
+.ni{max-width:1180px;margin:0 auto;padding:0 1.5rem;height:64px;display:flex;align-items:center;justify-content:space-between;}
+.nlogo{display:flex;align-items:center;gap:.6rem;cursor:pointer;}
+.nlogo-box{width:34px;height:34px;border-radius:9px;background:var(--primary);display:flex;align-items:center;justify-content:center;}
+.nlogo-box svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;}
+.nlogo span{font-weight:600;font-size:1rem;}
+.nlinks{display:flex;gap:.15rem;}
+.nlinks button{background:none;border:none;padding:.45rem .9rem;border-radius:.5rem;font-size:.875rem;font-weight:500;color:var(--muted);transition:color .2s,background .2s;}
+.nlinks button:hover{color:var(--fg);background:var(--plight);}
+.ncta{display:none;}@media(min-width:768px){.ncta{display:inline-flex;}}
+.hbg{display:none;background:none;border:none;padding:.4rem;}@media(max-width:767px){.hbg{display:flex;}.nlinks{display:none;}}
+.mnav{display:none;border-top:1px solid var(--border);background:rgba(247,248,245,.97);backdrop-filter:blur(16px);}
+.mnav.open{display:block;}
+.mni{padding:1rem 1.5rem 1.5rem;display:flex;flex-direction:column;gap:.25rem;}
+.mni button{text-align:left;background:none;border:none;padding:.7rem 1rem;border-radius:.5rem;font-size:.9rem;color:var(--muted);}
+.mni button:hover{color:var(--fg);background:var(--plight);}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:0;position:relative;overflow:hidden;}
+.hg1{position:absolute;top:-80px;right:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(45,110,78,.09),transparent 70%);pointer-events:none;}
+.hg2{position:absolute;bottom:-60px;left:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(192,138,42,.08),transparent 70%);pointer-events:none;}
+.hin{position:relative;width:100%;display:grid;grid-template-columns:1fr;gap:3rem;align-items:center;padding:7.5rem 1.5rem 4rem;max-width:1180px;margin:0 auto;}
+@media(min-width:900px){.hin{grid-template-columns:1fr 1fr;gap:4rem;padding:9rem 1.5rem 5rem;}}
+.hpill{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .9rem;border-radius:999px;background:var(--pfaint);border:1px solid rgba(45,110,78,.15);margin-bottom:1.5rem;}
+.hdot{width:6px;height:6px;border-radius:50%;background:var(--primary);animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.4;}}
+.hpill span{font-size:.7rem;font-weight:600;color:var(--primary);text-transform:uppercase;letter-spacing:.09em;}
+h1.hh1{font-family:var(--ffd);font-size:clamp(2.4rem,5.5vw,4rem);font-weight:600;line-height:1.1;letter-spacing:-.03em;}
+h1.hh1 em{color:var(--primary);font-style:italic;}
+.hsub{margin-top:1.25rem;font-size:1.05rem;color:var(--muted);line-height:1.75;max-width:480px;}
+.hbtns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem;}
+.hsts{display:flex;gap:1.75rem;flex-wrap:wrap;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);}
+.hst{display:flex;align-items:center;gap:.65rem;}
+.hsti{width:38px;height:38px;border-radius:9px;background:var(--pfaint);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hsti svg{width:18px;height:18px;stroke:var(--primary);fill:none;stroke-width:2;}
+.hstv{font-weight:700;font-size:.9rem;}
+.hstl{font-size:.72rem;color:var(--muted);}
+.hvis{position:relative;}
+.himg{border-radius:1.25rem;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#c8ddd0,#e8ede6);display:flex;align-items:center;justify-content:center;box-shadow:0 24px 64px rgba(45,110,78,.12);}
+.hfloat{position:absolute;bottom:-1.2rem;left:-1.2rem;background:var(--white);border:1px solid var(--border);border-radius:.9rem;padding:.8rem 1.1rem;box-shadow:0 6px 20px rgba(0,0,0,.07);}
+.hft{font-size:.65rem;color:var(--muted);}
+.hfv{font-size:1.35rem;font-weight:700;color:var(--primary);}
+.hfb{font-size:.65rem;color:var(--muted);}
+
+/* TECH */
+#technology{background:var(--bg);}
+.tviz{margin-top:2.5rem;border-radius:1.1rem;overflow:hidden;height:220px;background:linear-gradient(135deg,#c5d9cc,#dde8e0);display:flex;align-items:center;justify-content:center;}
+@media(min-width:768px){.tviz{height:300px;}}
+.tgrid{display:grid;grid-template-columns:1fr;gap:2rem;margin-top:3.5rem;}
+@media(min-width:600px){.tgrid{grid-template-columns:1fr 1fr;}}
+@media(min-width:1000px){.tgrid{grid-template-columns:repeat(3,1fr);}}
+.tci{width:44px;height:44px;border-radius:10px;background:var(--pfaint);border:1px solid rgba(45,110,78,.12);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+.tci svg{width:20px;height:20px;stroke:var(--primary);fill:none;stroke-width:1.8;}
+.tc h3{font-size:.975rem;font-weight:600;margin-bottom:.4rem;}
+.tc p{font-size:.85rem;color:var(--muted);line-height:1.65;}
+
+/* BENEFITS */
+#benefits{background:linear-gradient(135deg,#eff3ed,#f4f5ef);}
+.bh{text-align:center;max-width:540px;margin:0 auto;}
+.bh .dsc{margin-left:auto;margin-right:auto;}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3.5rem;}
+@media(min-width:900px){.sgrid{grid-template-columns:repeat(4,1fr);}}
+.sv{font-family:var(--ffd);font-size:clamp(1.9rem,3.5vw,2.6rem);font-weight:700;color:var(--primary);line-height:1;}
+.sl{margin-top:.4rem;font-size:.8rem;color:var(--muted);line-height:1.5;}
+.cmp{margin-top:4rem;background:var(--white);border:1px solid var(--border);border-radius:1.1rem;overflow:hidden;}
+.cmph{padding:1.1rem 1.5rem;border-bottom:1px solid var(--border);}
+.cmph h3{font-size:.95rem;font-weight:600;}
+.tbl{width:100%;border-collapse:collapse;font-size:.85rem;}
+.tbl th{padding:.8rem 1.25rem;text-align:left;font-weight:500;color:var(--muted);border-bottom:1px solid rgba(221,227,221,.6);}
+.tbl th.gr{color:var(--primary);}
+.tbl td{padding:.95rem 1.25rem;border-bottom:1px solid rgba(221,227,221,.4);}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--pfaint);}
+.tdg{color:var(--primary);font-weight:600;}.tdm{color:var(--muted);}
+.badge{display:inline-flex;align-items:center;padding:.18rem .6rem;border-radius:999px;font-size:.7rem;font-weight:600;background:var(--pfaint);color:var(--primary);}
+
+/* TEAM */
+#team{background:var(--bg);}
+.tmh{text-align:center;max-width:520px;margin:0 auto;}
+.tmh .dsc{margin-left:auto;margin-right:auto;}
+.tmg{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3.5rem;}
+@media(min-width:900px){.tmg{grid-template-columns:repeat(4,1fr);}}
+.tmc{border-radius:1.1rem;overflow:hidden;}
+.tmi{aspect-ratio:1;border-radius:1rem;background:linear-gradient(135deg,#c0d9c8,#d9e6da);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.tmini{font-family:var(--ffd);font-size:2.2rem;font-weight:600;color:var(--primary);opacity:.4;}
+.tmo{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,31,21,.4),transparent);display:flex;align-items:flex-end;justify-content:center;gap:.5rem;padding-bottom:.9rem;opacity:0;transition:opacity .3s;}
+.tmc:hover .tmo{opacity:1;}
+.tmob{width:32px;height:32px;border-radius:50%;background:rgba(247,248,245,.9);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.tmob svg{width:14px;height:14px;stroke:var(--fg);fill:none;stroke-width:1.8;}
+.tminfo{padding:.75rem 0 0;}
+.tmn{font-weight:600;font-size:.95rem;}
+.tmr{font-size:.78rem;font-weight:500;color:var(--primary);margin-top:.1rem;}
+.tmd{font-size:.78rem;color:var(--muted);line-height:1.55;margin-top:.5rem;}
+
+/* CONTACT */
+#contact{background:#f0f4f1;}
+.cgrid{display:grid;grid-template-columns:1fr;gap:3.5rem;align-items:start;}
+@media(min-width:900px){.cgrid{grid-template-columns:1fr 1fr;gap:5rem;}}
+.cii{margin-top:2rem;display:flex;flex-direction:column;gap:1.25rem;}
+.cir{display:flex;gap:.85rem;align-items:flex-start;}
+.cicon{width:38px;height:38px;border-radius:9px;background:var(--pfaint);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cicon svg{width:18px;height:18px;stroke:var(--primary);fill:none;stroke-width:1.8;}
+.clbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.15rem;}
+.cval{font-size:.9rem;font-weight:500;}
+.ibox{margin-top:2rem;padding:1.25rem 1.4rem;border-radius:1rem;background:var(--pfaint);border:1px solid rgba(45,110,78,.12);}
+.ibh{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;}
+.ibh svg{width:18px;height:18px;stroke:var(--primary);fill:none;stroke-width:1.8;}
+.ibh p{font-weight:600;font-size:.9rem;}
+.ibd{font-size:.82rem;color:var(--muted);line-height:1.65;}
+.fcard{background:var(--white);border:1px solid var(--border);border-radius:1.1rem;padding:1.75rem;}
+.fg{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1.1rem;}
+.fg label{font-size:.78rem;font-weight:500;}
+.fg input,.fg textarea{background:var(--bg);border:1.5px solid var(--border);border-radius:.5rem;padding:.65rem .9rem;font-family:var(--ff);font-size:.875rem;color:var(--fg);outline:none;transition:border-color .2s,box-shadow .2s;width:100%;resize:none;}
+.fg input:focus,.fg textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(45,110,78,.1);}
+.fg textarea{min-height:115px;}
+.fsbtn{width:100%;justify-content:center;margin-top:.25rem;}
+.fnote{text-align:center;font-size:.72rem;color:var(--muted);margin-top:.65rem;}
+#fok{display:none;text-align:center;font-size:.82rem;color:var(--primary);font-weight:500;margin-top:.5rem;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2.5rem 0;}
+.fti{display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;}
+@media(min-width:600px){.fti{flex-direction:row;justify-content:space-between;text-align:left;}}
+.flogo{display:flex;align-items:center;gap:.6rem;}
+.flogob{width:30px;height:30px;border-radius:8px;background:var(--primary);display:flex;align-items:center;justify-content:center;}
+.flogob svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;}
+.flogo span{font-weight:600;font-size:.9rem;}
+.flinks{display:flex;gap:1.75rem;flex-wrap:wrap;justify-content:center;}
+.flinks a{font-size:.82rem;color:var(--muted);transition:color .2s;}
+.flinks a:hover{color:var(--fg);}
+.fcp{font-size:.78rem;color:var(--muted);}
+
+/* SCROLL TOP */
+#tot{position:fixed;bottom:1.4rem;right:1.4rem;z-index:100;width:42px;height:42px;border-radius:50%;background:var(--primary);border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(45,110,78,.28);opacity:0;pointer-events:none;transition:opacity .3s,transform .2s;cursor:pointer;}
+#tot.show{opacity:1;pointer-events:auto;}
+#tot:hover{transform:translateY(-2px);}
+#tot svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.5;}
+
+/* SCIENCE MODAL */
+#scim{display:none;position:fixed;inset:0;z-index:300;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto;}
+#scim.open{display:flex;}
+.scibg{position:fixed;inset:0;background:rgba(13,31,21,.55);backdrop-filter:blur(4px);}
+.scibox{position:relative;background:var(--white);border-radius:1.25rem;max-width:760px;width:100%;padding:2.5rem;box-shadow:0 32px 80px rgba(0,0,0,.15);margin:auto;}
+.scix{position:absolute;top:1.1rem;right:1.1rem;background:var(--card);border:1px solid var(--border);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;}
+.scix:hover{background:var(--plight);}
+.scix svg{width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2.5;}
+.scilbl{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--primary);margin-bottom:.6rem;}
+.scit{font-family:var(--ffd);font-size:clamp(1.5rem,3vw,2.1rem);font-weight:600;line-height:1.2;margin-bottom:1.5rem;}
+.scis{margin-bottom:1.75rem;}
+.scis h3{font-size:1rem;font-weight:600;color:var(--fg);margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;}
+.scis h3 span{display:inline-flex;width:24px;height:24px;border-radius:6px;background:var(--pfaint);align-items:center;justify-content:center;font-size:.75rem;color:var(--primary);}
+.scis p{font-size:.9rem;color:var(--muted);line-height:1.75;}
+.scitbl{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:.75rem;}
+.scitbl th{padding:.5rem .85rem;background:var(--card);text-align:left;font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);}
+.scitbl td{padding:.65rem .85rem;border-bottom:1px solid var(--border);}
+.scitbl tr:last-child td{border-bottom:none;}
+.scitbl .g{color:var(--primary);font-weight:500;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="ni">
+    <div class="nlogo" onclick="goTop()">
+      <div class="nlogo-box"><svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 5-8 5"/></svg></div>
+      <span>Néocortex</span>
+    </div>
+    <div class="nlinks">
+      <button onclick="goTo('technology')">Technology</button>
+      <button onclick="goTo('benefits')">Benefits</button>
+      <button onclick="goTo('team')">Team</button>
+      <button onclick="goTo('contact')">Contact</button>
+    </div>
+    <button class="btn bg ncta" onclick="goTo('contact')">Get in Touch</button>
+    <button class="hbg" onclick="toggleMenu()">
+      <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="mnav" id="mnav">
+    <div class="mni">
+      <button onclick="goTo('technology');toggleMenu()">Technology</button>
+      <button onclick="goTo('benefits');toggleMenu()">Benefits</button>
+      <button onclick="goTo('team');toggleMenu()">Team</button>
+      <button onclick="goTo('contact');toggleMenu()">Contact</button>
+      <button class="btn bg" style="margin-top:.5rem;justify-content:center;" onclick="goTo('contact');toggleMenu()">Get in Touch</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hg1"></div><div class="hg2"></div>
+  <div class="hin">
+    <div>
+      <div class="hpill"><div class="hdot"></div><span>Pioneering Bio-Computing · Toulouse, France</span></div>
+      <h1 class="hh1">Computing,<br><em>reimagined</em><br>by nature</h1>
+      <p class="hsub">The world's first bio-computer — powered by lab-grown neural tissue. 10,000× more energy efficient than silicon. Made in France.</p>
+      <div class="hbtns">
+        <button class="btn bg blg" onclick="openSci()">Discover the Science <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        <button class="btn bo blg" onclick="goTo('contact')">Contact Us</button>
+      </div>
+      <div class="hsts">
+        <div class="hst"><div class="hsti"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><div class="hstv">10,000×</div><div class="hstl">More Efficient</div></div></div>
+        <div class="hst"><div class="hsti"><svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 5-8 5"/></svg></div><div><div class="hstv">0.1W</div><div class="hstl">Power Usage</div></div></div>
+        <div class="hst"><div class="hsti"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div><div><div class="hstv">100%</div><div class="hstl">Bio-Based</div></div></div>
+      </div>
+    </div>
+    <div class="hvis">
+      <div class="himg">
+        <svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;opacity:.6;">
+          <g stroke="#2d6e4e" stroke-opacity=".2" stroke-width="1.5" fill="none">
+            <line x1="170" y1="130" x2="70" y2="70"/><line x1="170" y1="130" x2="270" y2="70"/>
+            <line x1="170" y1="130" x2="90" y2="200"/><line x1="170" y1="130" x2="250" y2="200"/>
+            <line x1="170" y1="130" x2="170" y2="30"/><line x1="170" y1="130" x2="40" y2="140"/><line x1="170" y1="130" x2="300" y2="140"/>
+            <line x1="70" y1="70" x2="30" y2="30"/><line x1="70" y1="70" x2="110" y2="25"/>
+            <line x1="270" y1="70" x2="310" y2="30"/><line x1="270" y1="70" x2="230" y2="25"/>
+            <line x1="90" y1="200" x2="50" y2="245"/><line x1="90" y1="200" x2="130" y2="248"/>
+            <line x1="250" y1="200" x2="290" y2="245"/><line x1="250" y1="200" x2="210" y2="248"/>
+          </g>
+          <line x1="170" y1="130" x2="70" y2="70" stroke="#2d6e4e" stroke-width="2" stroke-opacity=".7" stroke-dasharray="7 200"><animate attributeName="stroke-dashoffset" from="207" to="-207" dur="2.3s" repeatCount="indefinite"/></line>
+          <line x1="170" y1="130" x2="270" y2="70" stroke="#c08a2a" stroke-width="2" stroke-opacity=".6" stroke-dasharray="7 210"><animate attributeName="stroke-dashoffset" from="0" to="-217" dur="1.9s" repeatCount="indefinite"/></line>
+          <line x1="170" y1="130" x2="40" y2="140" stroke="#2d6e4e" stroke-width="2" stroke-opacity=".55" stroke-dasharray="7 260"><animate attributeName="stroke-dashoffset" from="267" to="-267" dur="2.8s" repeatCount="indefinite"/></line>
+          <line x1="170" y1="130" x2="250" y2="200" stroke="#c08a2a" stroke-width="2" stroke-opacity=".55" stroke-dasharray="7 200"><animate attributeName="stroke-dashoffset" from="0" to="-207" dur="2.1s" repeatCount="indefinite"/></line>
+          <circle cx="170" cy="130" r="9" fill="#2d6e4e" fill-opacity=".9"/><circle cx="170" cy="130" r="4.5" fill="white"/>
+          <circle cx="170" cy="130" r="9" fill="none" stroke="#2d6e4e" stroke-width="1.5" stroke-opacity=".8"><animate attributeName="r" from="9" to="24" dur="2s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" from=".8" to="0" dur="2s" repeatCount="indefinite"/></circle>
+          <g fill="#2d6e4e" fill-opacity=".7"><circle cx="70" cy="70" r="6"/><circle cx="270" cy="70" r="6"/><circle cx="90" cy="200" r="6"/><circle cx="250" cy="200" r="6"/><circle cx="170" cy="30" r="5"/><circle cx="40" cy="140" r="5"/><circle cx="300" cy="140" r="5"/></g>
+          <g fill="#c08a2a" fill-opacity=".55"><circle cx="30" cy="30" r="4"/><circle cx="110" cy="25" r="4"/><circle cx="310" cy="30" r="4"/><circle cx="230" cy="25" r="4"/><circle cx="50" cy="245" r="4"/><circle cx="130" cy="248" r="4"/><circle cx="290" cy="245" r="4"/><circle cx="210" cy="248" r="4"/></g>
+        </svg>
+      </div>
+      <div class="hfloat"><div class="hft">Carbon Footprint</div><div class="hfv">−99.8%</div><div class="hfb">vs. traditional CPU</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- TECHNOLOGY -->
+<section id="technology">
+  <div class="wrap">
+    <div style="max-width:560px;">
+      <span class="lbl">The Science</span>
+      <h2 class="ttl">Biology as the <em>ultimate</em> processor</h2>
+      <p class="dsc">The human brain performs 10¹⁶ operations per second using just 20 watts. We've harnessed this by engineering lab-grown neural organoids into programmable computing substrates.</p>
+    </div>
+    <div class="tviz">
+      <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" style="width:90%;height:90%;opacity:.5;">
+        <g stroke="#2d6e4e" stroke-opacity=".2" stroke-width="1" fill="none">
+          <line x1="350" y1="100" x2="150" y2="50"/><line x1="350" y1="100" x2="550" y2="50"/>
+          <line x1="350" y1="100" x2="180" y2="160"/><line x1="350" y1="100" x2="520" y2="160"/>
+          <line x1="350" y1="100" x2="60" y2="100"/><line x1="350" y1="100" x2="640" y2="100"/>
+          <line x1="150" y1="50" x2="60" y2="20"/><line x1="550" y1="50" x2="640" y2="20"/>
+          <line x1="180" y1="160" x2="80" y2="185"/><line x1="520" y1="160" x2="620" y2="185"/>
+        </g>
+        <line x1="350" y1="100" x2="150" y2="50" stroke="#2d6e4e" stroke-width="1.5" stroke-opacity=".6" stroke-dasharray="6 200"><animate attributeName="stroke-dashoffset" from="206" to="-206" dur="2.2s" repeatCount="indefinite"/></line>
+        <line x1="350" y1="100" x2="550" y2="50" stroke="#c08a2a" stroke-width="1.5" stroke-opacity=".5" stroke-dasharray="6 210"><animate attributeName="stroke-dashoffset" from="0" to="-216" dur="1.8s" repeatCount="indefinite"/></line>
+        <line x1="350" y1="100" x2="60" y2="100" stroke="#2d6e4e" stroke-width="1.5" stroke-opacity=".5" stroke-dasharray="6 290"><animate attributeName="stroke-dashoffset" from="296" to="-296" dur="2.7s" repeatCount="indefinite"/></line>
+        <circle cx="350" cy="100" r="8" fill="#2d6e4e" fill-opacity=".85"/><circle cx="350" cy="100" r="4" fill="white"/>
+        <circle cx="350" cy="100" r="8" fill="none" stroke="#2d6e4e" stroke-width="1.5"><animate attributeName="r" from="8" to="22" dur="2s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" from=".8" to="0" dur="2s" repeatCount="indefinite"/></circle>
+        <g fill="#2d6e4e" fill-opacity=".65"><circle cx="150" cy="50" r="6"/><circle cx="550" cy="50" r="6"/><circle cx="180" cy="160" r="6"/><circle cx="520" cy="160" r="6"/><circle cx="60" cy="100" r="5"/><circle cx="640" cy="100" r="5"/></g>
+        <g fill="#c08a2a" fill-opacity=".5"><circle cx="60" cy="20" r="4"/><circle cx="640" cy="20" r="4"/><circle cx="80" cy="185" r="4"/><circle cx="620" cy="185" r="4"/></g>
+      </svg>
+    </div>
+    <div class="tgrid">
+      <div class="tc"><div class="tci"><svg viewBox="0 0 24 24"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.46 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.44-4.14Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.46 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.44-4.14Z"/></svg></div><h3>Neuromorphic Architecture</h3><p>Our bio-processors replicate the brain's neural architecture — massively parallel computation through biological synapses rather than silicon transistors.</p></div>
+      <div class="tc"><div class="tci"><svg viewBox="0 0 24 24"><path d="M2 15s2-2 5-2 5.5 2 8 2 5-2 5-2V3s-2 2-5 2-5.5-2-8-2-5 2-5 2z"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><h3>Lab-Grown Neural Tissue</h3><p>Organoid-derived neural networks grown from human iPSC (induced pluripotent stem cells), forming self-organizing computational substrates.</p></div>
+      <div class="tc"><div class="tci"><svg viewBox="0 0 24 24"><path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5h0c-1.4 0-2.5-1.1-2.5-2.5V2"/><path d="M8.5 2h7"/><path d="M14.5 16h-5"/></svg></div><h3>Bio-Molecular Logic</h3><p>Computation powered by neurotransmitter signaling — using acetylcholine, dopamine, and glutamate as information carriers instead of electrons.</p></div>
+      <div class="tc"><div class="tci"><svg viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div><h3>Nutrient-Based Power</h3><p>Fueled by a glucose-based nutrient solution, our bio-computers consume just 0.1 watts — compared to 300W for a standard GPU cluster.</p></div>
+      <div class="tc"><div class="tci"><svg viewBox="0 0 24 24"><path d="M3 7l5 5-5 5"/><path d="m21 17-5-5 5-5"/><line x1="9" y1="12" x2="15" y2="12"/></svg></div><h3>Adaptive Learning</h3><p>True biological neuroplasticity enables the system to physically rewire its connections, achieving genuine learning without software updates.</p></div>
+      <div class="tc"><div class="tci"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div><h3>Bio-Silicon Interface</h3><p>Proprietary microelectrode arrays (MEAs) translate between biological neural signals and digital I/O, bridging wetware and hardware seamlessly.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="wrap">
+    <div class="bh">
+      <span class="lbl">Impact</span>
+      <h2 class="ttl">The <em>greenest</em> computation on Earth</h2>
+      <p class="dsc">Data centers consume 1–2% of global electricity. Bio-computing could reduce that to virtually zero.</p>
+    </div>
+    <div class="sgrid">
+      <div><div class="sv">10,000×</div><p class="sl">More energy efficient than traditional silicon processors</p></div>
+      <div><div class="sv">0.1W</div><p class="sl">Total power consumption — less than a single LED bulb</p></div>
+      <div><div class="sv">99.8%</div><p class="sl">Reduction in carbon footprint vs. conventional computing</p></div>
+      <div><div class="sv">100%</div><p class="sl">Biodegradable components at end of life cycle</p></div>
+    </div>
+    <div class="cmp">
+      <div class="cmph"><h3>Bio-Computer vs. Traditional Silicon</h3></div>
+      <div style="overflow-x:auto;">
+        <table class="tbl">
+          <thead><tr><th>Metric</th><th class="gr">Néocortex</th><th>Traditional</th><th>Improvement</th></tr></thead>
+          <tbody>
+            <tr><td>Power per FLOP</td><td class="tdg">0.00001W</td><td class="tdm">0.1W</td><td><span class="badge">10,000×</span></td></tr>
+            <tr><td>Heat Generated</td><td class="tdg">Negligible</td><td class="tdm">~200W TDP</td><td><span class="badge">~∞</span></td></tr>
+            <tr><td>Carbon per Compute Hour</td><td class="tdg">0.02g CO₂</td><td class="tdm">100g CO₂</td><td><span class="badge">5,000×</span></td></tr>
+            <tr><td>Material Recyclability</td><td class="tdg">100%</td><td class="tdm">~30%</td><td><span class="badge">3.3×</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap">
+    <div class="tmh">
+      <span class="lbl">Our Team</span>
+      <h2 class="ttl">The minds behind <em>Néocortex</em></h2>
+      <p class="dsc">A multidisciplinary team based in Toulouse, united by the belief that the future of computing is biological.</p>
+    </div>
+    <div class="tmg">
+      <div class="tmc"><div class="tmi"><div class="tmini">U</div><div class="tmo"><button class="tmob"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></button><button class="tmob"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></button></div></div><div class="tminfo"><div class="tmn">Ulrich</div><div class="tmr">Chief Executive Officer</div><p class="tmd">Visionary leader driving Néocortex's mission to revolutionize computing through biology.</p></div></div>
+      <div class="tmc"><div class="tmi"><div class="tmini">LO</div><div class="tmo"><button class="tmob"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></button><button class="tmob"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></button></div></div><div class="tminfo"><div class="tmn">Louis-Olivier</div><div class="tmr">Technical Director</div><p class="tmd">Architect of our bio-silicon interface. Expert in neuromorphic engineering and organoid cultivation.</p></div></div>
+      <div class="tmc"><div class="tmi"><div class="tmini">A</div><div class="tmo"><button class="tmob"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></button><button class="tmob"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></button></div></div><div class="tminfo"><div class="tmn">Arthur</div><div class="tmr">Social &amp; Design Director</div><p class="tmd">Leads brand, community engagement, and ensures our environmental commitments are front and center.</p></div></div>
+      <div class="tmc"><div class="tmi"><div class="tmini">I</div><div class="tmo"><button class="tmob"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></button><button class="tmob"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></button></div></div><div class="tminfo"><div class="tmn">Ingrid</div><div class="tmr">Finance &amp; Customer Service</div><p class="tmd">Steward of our financial strategy and customer relationships, ensuring operational excellence.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cgrid">
+      <div>
+        <span class="lbl">Get in Touch</span>
+        <h2 class="ttl">Let's shape the <em>future</em> together</h2>
+        <p class="dsc">Whether you're a researcher, investor, or potential partner — we'd love to hear from you. Bio-computing is a team effort.</p>
+        <div class="cii">
+          <div class="cir"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="clbl">Location</div><div class="cval">Toulouse, Occitanie, France</div></div></div>
+          <div class="cir"><div class="cicon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><div><div class="clbl">Email</div><div class="cval">contact@neocortex.bio</div></div></div>
+        </div>
+        <div class="ibox"><div class="ibh"><svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 5-8 5"/></svg><p>Open for Investment</p></div><p class="ibd">We're currently raising our Series A to scale production of bio-computing units. Interested in joining the next computing revolution? Reach out.</p></div>
+      </div>
+      <div>
+        <div class="fcard">
+          <div class="fg"><label>Your Name</label><input type="text" id="fn" placeholder="e.g. Marie Curie"/></div>
+          <div class="fg"><label>Email</label><input type="email" id="fe" placeholder="marie@example.com"/></div>
+          <div class="fg"><label>Organisation</label><input type="text" id="fo" placeholder="CNRS, Airbus…"/></div>
+          <div class="fg"><label>Message</label><textarea id="fm" placeholder="Tell us about your interest in bio-computing..."></textarea></div>
+          <button class="btn bg blg fsbtn" id="fbtn" onclick="submitForm()">Send Message <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          <p class="fnote">We typically respond within 24 hours.</p>
+          <p id="fok">✓ Message sent! We'll get back to you soon.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fti">
+      <div class="flogo"><div class="flogob"><svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 5-8 5"/></svg></div><span>Néocortex</span></div>
+      <div class="flinks">
+        <a href="#technology" onclick="goTo('technology');return false;">Technology</a>
+        <a href="#benefits" onclick="goTo('benefits');return false;">Impact</a>
+        <a href="#team" onclick="goTo('team');return false;">Team</a>
+        <a href="#contact" onclick="goTo('contact');return false;">Contact</a>
+      </div>
+      <p class="fcp">© <span id="yr"></span> Néocortex. Made in France.</p>
+    </div>
+  </div>
+</footer>
+
+<button id="tot" onclick="goTop()" title="Back to top"><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></button>
+
+<!-- SCIENCE MODAL -->
+<div id="scim">
+  <div class="scibg" onclick="closeSci()"></div>
+  <div class="scibox">
+    <button class="scix" onclick="closeSci()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <p class="scilbl">The Science Behind Néocortex</p>
+    <h2 class="scit">How a bio-computer works</h2>
+    <div class="scis">
+      <h3><span>1</span> The inspiration: the human brain</h3>
+      <p>The human brain contains roughly 86 billion neurons connected by approximately 100 trillion synapses. Despite this enormous complexity, it runs on just 20 watts — about the same as a dim light bulb. Traditional computers consume hundreds to thousands of watts for similar tasks. The key difference is how information is processed: the brain uses <strong>sparse, event-driven signals</strong> called action potentials (spikes), firing only when needed. Silicon chips run on a continuous clock cycle, wasting energy even when idle.</p>
+    </div>
+    <div class="scis">
+      <h3><span>2</span> Spike-based neuromorphic computing</h3>
+      <p>Néocortex's architecture mimics this spike-based model. Instead of processing streams of binary data constantly, our chips only activate when a meaningful input arrives — this is called <strong>asynchronous, event-driven computation</strong>. Each artificial neuron accumulates incoming signals; when the total crosses a threshold, it fires and propagates the signal forward. Idle neurons consume near zero power.</p>
+    </div>
+    <div class="scis">
+      <h3><span>3</span> Lab-grown neural organoids</h3>
+      <p>What makes Néocortex unique is that we go beyond simulation — we use <strong>real biological tissue</strong>. Using induced pluripotent stem cells (iPSCs), we grow miniature brain-like structures called organoids in the lab. These organoids self-organise into functional neural networks capable of forming synaptic connections, transmitting signals, and learning. They are then integrated with our proprietary microelectrode array (MEA) interface to connect biological computation to digital systems.</p>
+    </div>
+    <div class="scis">
+      <h3><span>4</span> Synaptic plasticity and learning</h3>
+      <p>Learning in the brain occurs through <strong>Hebbian plasticity</strong>: synapses that fire together, wire together. Our system implements Spike-Timing-Dependent Plasticity (STDP) — a biological rule where the precise timing of spikes determines whether a connection strengthens or weakens. This allows our bio-computer to genuinely adapt to new patterns over time, without requiring external software retraining. The chip <em>learns</em> the way the brain does.</p>
+    </div>
+    <div class="scis">
+      <h3><span>5</span> Energy comparison</h3>
+      <table class="scitbl">
+        <thead><tr><th>System</th><th>Power Draw</th><th>Operations/Watt</th><th>On-chip Learning</th></tr></thead>
+        <tbody>
+          <tr><td class="g">Néocortex NX-1</td><td class="g">0.1 W</td><td class="g">~10¹⁴ ops/W</td><td class="g">Yes (biological)</td></tr>
+          <tr><td>Human brain</td><td>~20 W</td><td>~10¹⁵ ops/W</td><td>Continuous</td></tr>
+          <tr><td>NVIDIA H100 GPU</td><td>700 W</td><td>~10¹² ops/W</td><td>No</td></tr>
+          <tr><td>Standard CPU</td><td>125 W</td><td>~10¹⁰ ops/W</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="scis">
+      <h3><span>6</span> Environmental impact</h3>
+      <p>Global data centers currently consume an estimated 200–250 TWh of electricity per year, producing roughly 100 million tonnes of CO₂. A transition to bio-neuromorphic computing could reduce compute-related emissions by over 99%, since our systems are powered by glucose solution, produce negligible heat, and use fully biodegradable organic components. Néocortex is not just a faster computer — it is a <strong>sustainable computing revolution</strong>.</p>
+    </div>
+    <button class="btn bg" onclick="closeSci()" style="margin-top:.25rem;">Close</button>
+  </div>
+</div>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+function goTo(id) {
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+function goTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+window.addEventListener('scroll', function() {
+  document.getElementById('nav').classList.toggle('solid', window.scrollY > 40);
+  document.getElementById('tot').classList.toggle('show', window.scrollY > 400);
+});
+
+function toggleMenu() { document.getElementById('mnav').classList.toggle('open'); }
+
+function openSci() { document.getElementById('scim').classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeSci() { document.getElementById('scim').classList.remove('open'); document.body.style.overflow = ''; }
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSci(); });
+
+function submitForm() {
+  var n = document.getElementById('fn').value.trim();
+  var e = document.getElementById('fe').value.trim();
+  var m = document.getElementById('fm').value.trim();
+  if (!n || !e || !m) { alert('Please fill in your name, email, and message.'); return; }
+  var btn = document.getElementById('fbtn');
+  btn.textContent = 'Sending…'; btn.disabled = true;
+  setTimeout(function() {
+    document.getElementById('fn').value = '';
+    document.getElementById('fe').value = '';
+    document.getElementById('fo').value = '';
+    document.getElementById('fm').value = '';
+    btn.innerHTML = 'Send Message <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" fill="none" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+    btn.disabled = false;
+    var ok = document.getElementById('fok');
+    ok.style.display = 'block';
+    setTimeout(function() { ok.style.display = 'none'; }, 4000);
+  }, 1000);
+}
+</script>
+</body>
+</html>
